@@ -1,0 +1,712 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DataSentry | Intelligent Data Cleaning</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #080d1c;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: #10172b;
+            border-bottom: 1px solid #252e47;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #8b9cff;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #d7def5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #8b9cff;
+        }
+
+        .nav-button {
+            background: #6678f5;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white !important;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            padding: 85px 8% 65px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #1b2440;
+            color: #9baaff;
+            padding: 9px 17px;
+            border-radius: 25px;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            line-height: 1.2;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #8795ff;
+        }
+
+        .hero p {
+            color: #aab5ce;
+            line-height: 1.8;
+            font-size: 16px;
+            max-width: 570px;
+        }
+
+        .hero-image {
+            background: linear-gradient(145deg, #202b52, #151b35);
+            border: 1px solid #34416a;
+            padding: 35px;
+            border-radius: 25px;
+            text-align: center;
+        }
+
+        .hero-image .symbol {
+            font-size: 95px;
+            margin-bottom: 15px;
+        }
+
+        .hero-image h3 {
+            color: #aab6ff;
+            margin-bottom: 12px;
+        }
+
+        .hero-image p {
+            font-size: 14px;
+        }
+
+        /* UPLOAD SECTION */
+
+        .upload-section {
+            padding: 35px 8% 80px;
+        }
+
+        .upload-card {
+            max-width: 850px;
+            margin: auto;
+            padding: 40px;
+            background: #121a30;
+            border: 1px solid #303d60;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+        }
+
+        .upload-card h2 {
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .upload-card p {
+            color: #aab5ce;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .upload-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        input[type="file"] {
+            display: block;
+            width: 100%;
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 15px;
+            background: #0c1325;
+            border: 1px dashed #7485ff;
+            border-radius: 10px;
+            color: #dce3fa;
+            cursor: pointer;
+        }
+
+        .upload-btn {
+            border: none;
+            background: linear-gradient(90deg, #6477f5, #8d67e9);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102,120,245,0.35);
+        }
+
+        .upload-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .format {
+            font-size: 12px !important;
+            margin-top: 15px;
+        }
+
+        /* FLASH MESSAGES */
+
+        .messages {
+            max-width: 850px;
+            margin: 20px auto 0;
+        }
+
+        .message {
+            background: #202d4b;
+            color: #dce4ff;
+            border: 1px solid #6176c9;
+            padding: 13px 18px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 50px 8% 80px;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: #121a30;
+            border: 1px solid #293655;
+            border-radius: 15px;
+            padding: 30px 22px;
+            text-align: left;
+        }
+
+        .feature-card .icon {
+            font-size: 35px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            color: #aab6ff;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #aab5ce;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* WORKFLOW */
+
+        .workflow {
+            padding: 50px 8% 85px;
+            text-align: center;
+        }
+
+        .workflow h2 {
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step {
+            padding: 25px 15px;
+            background: #121a30;
+            border: 1px solid #293655;
+            border-radius: 14px;
+        }
+
+        .step-number {
+            width: 42px;
+            height: 42px;
+            margin: 0 auto 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #6879f5;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        .step h3 {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .step p {
+            color: #aab5ce;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #10172b;
+            border-top: 1px solid #252e47;
+            padding: 25px;
+            text-align: center;
+            color: #929db8;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 55px;
+            }
+
+            .hero h1 {
+                font-size: 39px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav {
+                padding: 18px 5%;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 33px;
+            }
+
+            .upload-card {
+                padding: 25px 18px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            DataSentry
+        </div>
+
+        <div class="nav-links">
+
+            {% if session.get('user_id') %}
+
+                <a href="{{ url_for('dashboard') }}">
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('logout') }}" class="nav-button">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="{{ url_for('login') }}">
+                    Login
+                </a>
+
+                <a href="{{ url_for('signup') }}" class="nav-button">
+                    Sign Up
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- FLASH MESSAGES -->
+
+    <div class="messages">
+
+        {% with messages = get_flashed_messages() %}
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="message">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+    </div>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div>
+
+            <div class="tag">
+                HUMAN-IN-THE-LOOP AI PLATFORM
+            </div>
+
+            <h1>
+                Clean Your Data.
+                <br>
+                <span>Trust Your AI.</span>
+            </h1>
+
+            <p>
+                Identify suspicious labels in your machine learning
+                datasets using intelligent AI-based noise detection.
+                Review questionable records and improve your training
+                data with human decisions.
+            </p>
+
+        </div>
+
+
+        <div class="hero-image">
+
+            <div class="symbol">
+                🧠
+            </div>
+
+            <h3>
+                Intelligent Noise Detection
+            </h3>
+
+            <p>
+                AI-powered analysis combined with human verification
+                helps identify potentially incorrect training labels.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- DATASET UPLOAD SECTION -->
+
+    <section class="upload-section" id="upload">
+
+        <div class="upload-card">
+
+            <div class="upload-icon">
+                📂
+            </div>
+
+            <h2>
+                Upload Your Dataset
+            </h2>
+
+            <p>
+                Select your Adult Census Income dataset.
+                Our system will automatically preprocess the data,
+                detect suspicious labels and open your dashboard.
+            </p>
+
+
+            {% if session.get('user_id') %}
+
+                <form
+                    id="uploadForm"
+                    action="{{ url_for('upload_dataset') }}"
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
+
+                    <input
+                        type="file"
+                        name="dataset"
+                        accept=".data,.csv"
+                        required
+                    >
+
+                    <button
+                        type="submit"
+                        class="upload-btn"
+                        id="uploadButton"
+                    >
+                        Upload Dataset & View Dashboard →
+                    </button>
+
+                </form>
+
+                <p class="format">
+                    Supported formats: .data and .csv |
+                    Maximum size: 20 MB
+                </p>
+
+                <p class="format">
+                    Please upload the original UCI Adult dataset
+                    in its raw 15-column format without a header row.
+                </p>
+
+            {% else %}
+
+                <p>
+                    Please login or create an account to upload
+                    and analyze your dataset.
+                </p>
+
+                <a href="{{ url_for('login') }}"
+                   class="upload-btn"
+                   style="display:inline-block; text-decoration:none;">
+                    Login to Upload →
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+
+    <section class="features">
+
+        <h2>
+            Powerful Platform Features
+        </h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <div class="icon">🤖</div>
+
+                <h3>
+                    AI Noise Detection
+                </h3>
+
+                <p>
+                    Uses a Random Forest machine learning model
+                    to compare stored labels with model predictions
+                    and identify records for review.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="icon">📊</div>
+
+                <h3>
+                    Suspicious Data Dashboard
+                </h3>
+
+                <p>
+                    View suspicious records, prediction confidence,
+                    noise scores and review statistics in one place.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="icon">👩‍💻</div>
+
+                <h3>
+                    Human Verification
+                </h3>
+
+                <p>
+                    Allow reviewers to keep, relabel or mark
+                    suspicious records for removal after checking
+                    the available evidence.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WORKFLOW SECTION -->
+
+    <section class="workflow">
+
+        <h2>
+            How It Works
+        </h2>
+
+        <div class="steps">
+
+            <div class="step">
+
+                <div class="step-number">1</div>
+
+                <h3>Upload Dataset</h3>
+
+                <p>
+                    Upload your Adult Census Income dataset.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">2</div>
+
+                <h3>Preprocessing</h3>
+
+                <p>
+                    Clean and prepare the dataset for analysis.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">3</div>
+
+                <h3>AI Detection</h3>
+
+                <p>
+                    Analyze labels and calculate suspicious scores.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">4</div>
+
+                <h3>Human Review</h3>
+
+                <p>
+                    Review suspicious records through the dashboard.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 DataSentry | Human-Efficient Noisy Training
+        Data Cleaning and Relabelling Platform
+
+    </footer>
+
+
+    <!-- UPLOAD LOADING MESSAGE -->
+
+    <script>
+
+        const uploadForm = document.getElementById("uploadForm");
+
+        if (uploadForm) {
+
+            uploadForm.addEventListener("submit", function() {
+
+                const button = document.getElementById("uploadButton");
+
+                button.disabled = true;
+
+                button.innerText =
+                    "Uploading and Analyzing Dataset... Please Wait";
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
